@@ -1,8 +1,5 @@
 {
   "rewrites": [
-    {
-      "source": "/",
-      "destination": "/half-soul-infinity-zoom.html"
-    }
+    { "source": "/", "destination": "/half-soul-infinity-zoom.html" }
   ]
 }
