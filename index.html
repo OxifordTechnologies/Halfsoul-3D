@@ -134,6 +134,9 @@ body.cp-active #head,body.cp-active #hint,body.cp-approaching #head{opacity:0!im
 .card-brand-bar b{font-family:Marcellus,serif;font-weight:400;font-size:16px;letter-spacing:.22em;color:var(--cream)}
 .card-brand-bar small{font-size:10px;font-weight:600;letter-spacing:.24em;color:var(--beige);opacity:.85;margin-left:auto}
 body.low-perf .dest-glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(24,20,17,.94)}
+#next-arrow-btn{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:11;width:44px;height:44px;border-radius:50%;background:rgba(24,20,17,.78);border:1.5px solid rgba(227,203,183,.65);color:var(--cream);display:grid;place-items:center;font-size:18px;box-shadow:0 0 22px rgba(227,203,183,.3);backdrop-filter:blur(10px);transition:opacity .3s,transform .25s,background .25s,color .25s}
+#next-arrow-btn:hover,#next-arrow-btn:active{background:var(--beige);color:var(--charcoal);transform:translateX(-50%) translateY(2px)}
+body.cp-0 #next-arrow-btn,body.cp-5 #next-arrow-btn,body:not(.cp-active) #next-arrow-btn{opacity:0;pointer-events:none}
 @media (max-width:760px){.about-split{grid-template-columns:1fr;gap:18px}.about-arch{max-width:200px;margin:0 auto}.about-copy{border-left:0;padding-left:0}}
 
 /* Destination 1: Intro — Pure Floating Editorial Hero with Rich Coffee-Black Shade */
@@ -241,6 +244,9 @@ body.cp-0 #brand{opacity:0;pointer-events:none;transition:opacity .35s}
 .card-continue-wrap{margin-top:22px;display:flex;justify-content:flex-end}
 .card-continue-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;background:rgba(227,203,183,.16);border:1px solid rgba(227,203,183,.55);color:var(--cream);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s,transform .25s}
 .card-continue-btn:hover,.card-continue-btn:active{background:var(--beige);color:var(--charcoal);transform:translateX(2px)}
+#next-arrow-btn{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:11;width:44px;height:44px;border-radius:50%;background:rgba(24,20,17,.78);border:1.5px solid rgba(227,203,183,.65);color:var(--cream);display:grid;place-items:center;font-size:18px;box-shadow:0 0 22px rgba(227,203,183,.3);backdrop-filter:blur(10px);transition:opacity .3s,transform .25s,background .25s,color .25s}
+#next-arrow-btn:hover,#next-arrow-btn:active{background:var(--beige);color:var(--charcoal);transform:translateX(-50%) translateY(2px)}
+body.cp-0 #next-arrow-btn,body.cp-5 #next-arrow-btn,body:not(.cp-active) #next-arrow-btn{opacity:0;pointer-events:none}
 @media (max-width:760px){
   .card-continue-wrap{justify-content:center}
   #mob-menu-btn{display:grid}
@@ -310,6 +316,9 @@ body.ready nav.in{transition-delay:.15s}body.ready #head.in{transition-delay:.35
 #cur{position:fixed;left:0;top:0;z-index:30;pointer-events:none;display:none}
 body.rec #cur{display:block}body.rec,body.rec *{cursor:none!important}
 @media (max-width:980px){#hint{display:none}}
+#next-arrow-btn{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:11;width:44px;height:44px;border-radius:50%;background:rgba(24,20,17,.78);border:1.5px solid rgba(227,203,183,.65);color:var(--cream);display:grid;place-items:center;font-size:18px;box-shadow:0 0 22px rgba(227,203,183,.3);backdrop-filter:blur(10px);transition:opacity .3s,transform .25s,background .25s,color .25s}
+#next-arrow-btn:hover,#next-arrow-btn:active{background:var(--beige);color:var(--charcoal);transform:translateX(-50%) translateY(2px)}
+body.cp-0 #next-arrow-btn,body.cp-5 #next-arrow-btn,body:not(.cp-active) #next-arrow-btn{opacity:0;pointer-events:none}
 @media (max-width:760px){
   nav{grid-template-columns:1fr;justify-items:center;padding-top:22px}nav .l,nav .r{display:none}
   #head{right:20px;bottom:150px}h1{font-size:12vw}
@@ -515,6 +524,7 @@ body.low-perf .svc-item:hover{
 
 <div id="head" class="in"><div id="chap"><i></i><span id="chapT"></span></div><h1 id="title"></h1></div>
 
+<button id="next-arrow-btn" aria-label="Continue to next section">↓</button>
 <div id="hint"><div class="m"></div>Scroll to explore</div>
 <div id="loader">
   <img src="public/brand/mark-beige.png" alt="HALF SOUL" style="width:60px;height:60px;border-radius:14px;object-fit:cover;box-shadow:0 0 24px rgba(227,203,183,.35)">
@@ -756,12 +766,13 @@ function enterCp(idx){
   lockUntil=idx===0?0:performance.now()+2000;
   document.body.classList.add('cp-active');
   document.body.classList.toggle('cp-0',idx===0);
+  document.body.classList.toggle('cp-5',idx===CHECKPOINTS.length-1);
   panels.forEach((p,i)=>p.classList.toggle('active',i===idx));
   dots.forEach((d,i)=>d.classList.toggle('active',i===idx));
   if(prevBtn)prevBtn.disabled=idx===0;if(nextBtn)nextBtn.disabled=idx===CHECKPOINTS.length-1;
 }
 function leaveCp(){
-  document.body.classList.remove('cp-active','cp-0');
+  document.body.classList.remove('cp-active','cp-0','cp-5');
   panels.forEach(p=>p.classList.remove('active'));
   activeCp=-1;
 }
@@ -856,6 +867,7 @@ function closeModal(){
 $('#modal-close').addEventListener('click',closeModal);
 $('#proj-modal').addEventListener('click',e=>{if(e.target.id==='proj-modal')closeModal()});
 
+const nextArrowBtn=$('#next-arrow-btn');if(nextArrowBtn)nextArrowBtn.addEventListener('click',()=>stepCp(1));
 document.querySelectorAll('.card-continue-btn[data-next]').forEach(btn=>btn.addEventListener('click',()=>goToCp(+btn.dataset.next,true)));
 document.querySelectorAll('.svc-item[data-service]').forEach(btn=>btn.addEventListener('click',()=>{
   const sel=$('#contact-form select[name="projectType"]');
