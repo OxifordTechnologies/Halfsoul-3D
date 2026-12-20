@@ -809,6 +809,8 @@ document.querySelectorAll('#mob-drawer a[data-cp]').forEach(a=>a.addEventListene
 
 let wheelAcc=0,wheelTimer=null;
 addEventListener('wheel',e=>{
+  const glass=e.target.closest&&e.target.closest('.dest-glass');
+  if(glass&&glass.scrollHeight>glass.clientHeight+2){wheelAcc=0;return}
   e.preventDefault();
   if(modalOpen||performance.now()<lockUntil)return;
   const u=e.deltaMode===1?32:e.deltaMode===2?H:1;
