@@ -238,7 +238,11 @@ body.cp-0 #brand{opacity:0;pointer-events:none;transition:opacity .35s}
 #mob-drawer a:hover,#mob-drawer a:active{background:rgba(227,203,183,.16);color:var(--beige)}
 #mob-drawer a:hover::after{transform:translateX(3px);opacity:1}
 #mob-close{display:none}
+.card-continue-wrap{margin-top:22px;display:flex;justify-content:flex-end}
+.card-continue-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;background:rgba(227,203,183,.16);border:1px solid rgba(227,203,183,.55);color:var(--cream);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.card-continue-btn:hover,.card-continue-btn:active{background:var(--beige);color:var(--charcoal);transform:translateX(2px)}
 @media (max-width:760px){
+  .card-continue-wrap{justify-content:center}
   #mob-menu-btn{display:grid}
   #dest-layer{padding:calc(88px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom))}
   .dest-glass{padding:20px 18px;border-radius:18px}
@@ -392,6 +396,7 @@ body.low-perf .svc-item:hover{
         </div>
         <h3 style="font-family:Marcellus,serif;font-style:italic;font-weight:400;font-size:clamp(20px,2.2vw,28px);color:var(--beige);margin-bottom:16px">More Than Just Interiors.</h3>
         <p class="dest-lead">At HALF SOUL, we believe a space should be more than visually beautiful. It should reflect the people who live in it, the moments they create, and the stories they carry. We bring together creativity, functionality, and thoughtful craftsmanship to design interiors that feel personal, timeless, and truly yours. Every detail has a purpose, and every space has a soul.</p>
+        <div class="card-continue-wrap"><button type="button" class="card-continue-btn" data-next="2">Continue →</button></div>
       </div>
     </div>
   </section>
@@ -412,6 +417,7 @@ body.low-perf .svc-item:hover{
           <button type="button" class="svc-item" data-service="Custom Furniture & Styling"><span class="svc-l"><span class="svc-num">05</span>Custom Furniture &amp; Styling</span><span class="svc-arr">→</span></button>
           <button type="button" class="svc-item" data-service="Renovation & Remodeling"><span class="svc-l"><span class="svc-num">06</span>Renovation &amp; Remodeling</span><span class="svc-arr">→</span></button>
         </div>
+        <div class="card-continue-wrap"><button type="button" class="card-continue-btn" data-next="3">Continue →</button></div>
       </div>
     </div>
   </section>
@@ -423,6 +429,7 @@ body.low-perf .svc-item:hover{
       <h2 class="dest-title">Spaces That<em>Tell Stories.</em></h2>
       <p class="dest-lead">Explore a collection of spaces shaped by imagination, thoughtful planning, and exceptional attention to detail.</p>
       <div class="proj-grid" id="proj-grid"></div>
+      <div class="card-continue-wrap"><button type="button" class="card-continue-btn" data-next="4">Continue →</button></div>
     </div>
   </section>
 
@@ -446,6 +453,7 @@ body.low-perf .svc-item:hover{
           <div class="rev-author">Sample Review · Commercial</div>
         </div>
       </div>
+      <div class="card-continue-wrap"><button type="button" class="card-continue-btn" data-next="5">Continue →</button></div>
     </div>
   </section>
 
@@ -848,6 +856,7 @@ function closeModal(){
 $('#modal-close').addEventListener('click',closeModal);
 $('#proj-modal').addEventListener('click',e=>{if(e.target.id==='proj-modal')closeModal()});
 
+document.querySelectorAll('.card-continue-btn[data-next]').forEach(btn=>btn.addEventListener('click',()=>goToCp(+btn.dataset.next,true)));
 document.querySelectorAll('.svc-item[data-service]').forEach(btn=>btn.addEventListener('click',()=>{
   const sel=$('#contact-form select[name="projectType"]');
   if(sel)sel.value=btn.dataset.service;
