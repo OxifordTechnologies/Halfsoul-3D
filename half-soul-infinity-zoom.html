@@ -315,6 +315,34 @@ body.rec #cur{display:block}body.rec,body.rec *{cursor:none!important}
   #ruler{display:none}
 }
 @media (prefers-reduced-motion:reduce){h1 .ln span{transition:none}.in{transition:none}}
+body.low-perf #fallback2d img,
+body.low-perf #cards,
+body.low-perf #ruler,
+body.low-perf #cp-nav,
+body.low-perf #mob-drawer,
+body.low-perf nav,
+body.low-perf #head,
+body.low-perf #proj-modal{
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+body.low-perf .dest-panel,
+body.low-perf .in,
+body.low-perf h1 .ln span,
+body.low-perf .svc-item,
+body.low-perf .proj-card,
+body.low-perf .proj-thumb img,
+body.low-perf .card,
+body.low-perf .btn-primary{
+  transition-duration:.01ms!important;
+}
+body.low-perf .card:hover,
+body.low-perf .proj-card:hover,
+body.low-perf .proj-card:hover .proj-thumb img,
+body.low-perf .btn-primary:hover,
+body.low-perf .svc-item:hover{
+  transform:none!important;
+}
 </style>
 </head>
 <body>
@@ -571,7 +599,7 @@ function glInit(){
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
 }
 async function bitmap(url){
-  const r=await fetch(url);if(!r.ok)throw new Error(r.status+' '+url);const b=await r.blob();
+  const r=await fetch(url,{cache:'force-cache',credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw new Error(r.status+' '+url);const b=await r.blob();
   try{return await createImageBitmap(b,{colorSpaceConversion:'none'})}catch(e){return createImageBitmap(b)}
 }
 function texParams(){
@@ -815,6 +843,7 @@ function closeModal(){
   modalOpen=false;
   $('#proj-modal').classList.remove('open');
   $('#proj-modal').setAttribute('aria-hidden','true');
+  $('#modal-img').removeAttribute('src');
 }
 $('#modal-close').addEventListener('click',closeModal);
 $('#proj-modal').addEventListener('click',e=>{if(e.target.id==='proj-modal')closeModal()});
@@ -887,10 +916,15 @@ function stepMotion(dt){
   }
   updateLockUI();
 }
-let slowFrames=0,lastDowngrade=0;
+let slowFrames=0,lastDowngrade=0,lowPerfPaint=0;
 function loop(now){
   const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
   if(!document.hidden){
+    if(PERF_PROFILE==='low'&&now-lowPerfPaint<33){
+      requestAnimationFrame(loop);
+      return;
+    }
+    lowPerfPaint=PERF_PROFILE==='low'?now:lowPerfPaint;
     stepMotion(dt);
     const fading=[0,1,2].some(i=>P[wrap(Math.floor(T)+i)].nxt);
     if(travelTarget!==null||fading||jobs.length){
@@ -917,8 +951,23 @@ async function start(){
   await new Promise(res=>{(function wait(){want(T,1);pump(40);if(sharpReady()||performance.now()-t0>(REC?60000:2500))res();else setTimeout(wait,30)})()});
   for(const p of P)if(p.nxt){p.cur=p.nxt;p.nxt=null;p.fade=1}
   bar.style.setProperty('--p','100%');ui(0);draw(T,0);document.body.classList.add('ready');
-  // Lazy-load remaining low-res frames in the background
-  setTimeout(()=>{P.slice(3).forEach(p=>{if(!p.lo)bitmap(src(p.f,'lo')).then(b=>{p.lo=upload(b);arrived(p)}).catch(()=>{})})},300);
+  // Lazy-load remaining low-res frames one at a time so background traffic does not compete with the hero.
+  setTimeout(()=>{
+    let queued=3;
+    const loadNext=()=>{
+      while(queued<N){
+        const p=P[queued++];
+        if(p.lo)continue;
+        bitmap(src(p.f,'lo')).then(b=>{
+          p.lo=upload(b);arrived(p);setTimeout(loadNext,80);
+        }).catch(()=>{
+          setTimeout(loadNext,80);
+        });
+        return;
+      }
+    };
+    loadNext();
+  },300);
   requestAnimationFrame(t=>{last=t;loop(t)});
 }
 
@@ -943,8 +992,11 @@ function start2D(){
   }
   resize();addEventListener('resize',resize);
   draw2D(T);ui(0);document.body.classList.add('ready');
+  let lowPerfPaint2D=0;
   function loop2D(now){
     const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
+    if(PERF_PROFILE==='low'&&now-lowPerfPaint2D<33){requestAnimationFrame(loop2D);return}
+    lowPerfPaint2D=PERF_PROFILE==='low'?now:lowPerfPaint2D;
     stepMotion(dt);draw2D(T);ui(dt);requestAnimationFrame(loop2D);
   }
   requestAnimationFrame(t=>{last=t;loop2D(t)});
