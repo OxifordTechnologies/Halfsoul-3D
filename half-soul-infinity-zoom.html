@@ -468,17 +468,14 @@ body.low-perf .svc-item:hover{
         <div class="rev-card">
           <div class="rev-top"><span class="rev-avatar">RM</span><div><div class="rev-name">Rahul Menon</div><div class="rev-loc">Thrissur Residence</div></div><span class="rev-qmark">”</span></div>
           <p class="rev-quote">“HALF SOUL brought a perfect balance of modern design and comfort to our home. The material selection, lighting, and colour combinations were excellent.”</p>
-          <img class="rev-room" id="rev-img-1" alt="Thrissur Residence">
         </div>
         <div class="rev-card featured">
           <div class="rev-top"><span class="rev-avatar">AN</span><div><div class="rev-name">Anwarsha N S</div><div class="rev-loc">Kochi Residence</div></div><span class="rev-qmark">”</span></div>
           <p class="rev-quote">“The entire experience was wonderful. The team understood our vision and transformed our home into a beautiful, elegant space. Every detail was thoughtfully designed.”</p>
-          <img class="rev-room" id="rev-img-2" alt="Kochi Residence">
         </div>
         <div class="rev-card">
           <div class="rev-top"><span class="rev-avatar">FS</span><div><div class="rev-name">Fathima Shaji</div><div class="rev-loc">Kakkanad Residence</div></div><span class="rev-qmark">”</span></div>
           <p class="rev-quote">“A truly satisfying experience! The team listened carefully to our requirements and created a beautiful home that reflects our personality.”</p>
-          <img class="rev-room" id="rev-img-3" alt="Kakkanad Residence">
         </div>
       </div>
       <div class="card-continue-wrap"><button type="button" class="card-continue-btn" data-next="5">Continue →</button></div>
@@ -873,18 +870,22 @@ addEventListener('keydown',e=>{
 const c1Btn=$('#c1');if(c1Btn)c1Btn.addEventListener('click',()=>stepCp(1));
 
 /* ---------------- Projects & Contact ---------------- */
-const aboutImg=$('#about-img');if(aboutImg&&FRAMES[8])aboutImg.src=src(FRAMES[8],'md');
-const svcImg=$('#svc-img');if(svcImg&&FRAMES[13])svcImg.src=src(FRAMES[13],'md');
-[[1,8],[2,6],[3,13]].forEach(([n,idx])=>{const el=$('#rev-img-'+n);if(el&&FRAMES[idx])el.src=src(FRAMES[idx],'md')});
+const aboutImg=$('#about-img');if(aboutImg)aboutImg.src='https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80';
+const svcImg=$('#svc-img');if(svcImg)svcImg.src='https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80';
+[[1,'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80'],[2,'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80'],[3,'https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=700&q=80']].forEach(([n,u])=>{const el=$('#rev-img-'+n);if(el)el.src=u});
 document.querySelectorAll('.rev-share-btn[data-next]').forEach(btn=>btn.addEventListener('click',()=>goToCp(+btn.dataset.next,true)));
-const PROJECTS=[8,13,15].map(i=>({f:FRAMES[i],cat:i===8?'Dining & Living':i===13?'Lighting Design':'Textures & Finishes',desc:FRAMES[i].sub+' — Crafted with warm natural materials, balanced proportions, and timeless HALF SOUL detailing.'}));
+const PROJECTS=[
+  {f:{card:'The Quiet Courtyard Residence',sub:'Kochi, Kerala · 2025'},cat:'01 — Residential',img:'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80',desc:'A warm minimalist residence shaped by natural teak, lime-washed walls, and diffused morning light.'},
+  {f:{card:'Atelier Beige Living Sanctuary',sub:'Bengaluru, Karnataka · 2025'},cat:'02 — Living Room',img:'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80',desc:'Sculptural seating, monolithic stone tables, and warm recessed lighting in a serene penthouse.'},
+  {f:{card:'Linen & Oak Master Suite',sub:'Hyderabad, Telangana · 2024'},cat:'03 — Bedroom',img:'https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=900&q=80',desc:'An understated bedroom retreat designed around rest, soft textiles, and concealed architectural storage.'}
+];
 const projGrid=$('#proj-grid');
 PROJECTS.forEach(pr=>{
   const btn=document.createElement('button');btn.className='proj-card';
-  btn.innerHTML=`<div class="proj-thumb"><img src="${src(pr.f,'md')}" alt="${pr.f.card}" loading="lazy"></div><div class="proj-meta"><div class="proj-cat">${pr.cat}</div><div class="proj-name">${pr.f.card}</div></div>`;
+  btn.innerHTML=`<div class="proj-thumb"><img src="${pr.img}" alt="${pr.f.card}" loading="lazy"></div><div class="proj-meta"><div class="proj-cat">${pr.cat}</div><div class="proj-name">${pr.f.card}</div></div>`;
   btn.addEventListener('click',()=>{
     modalOpen=true;
-    $('#modal-img').src=src(pr.f,'hi');
+    $('#modal-img').src=pr.img;
     $('#modal-cat').textContent=pr.cat;
     $('#modal-title').textContent=pr.f.card;
     $('#modal-desc').textContent=pr.desc;
