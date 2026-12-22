@@ -248,6 +248,8 @@ body.cp-0 #brand{opacity:0;pointer-events:none;transition:opacity .35s}
 #next-arrow-btn:hover,#next-arrow-btn:active{background:var(--beige);color:var(--charcoal);transform:translateX(-50%) translateY(2px)}
 body.cp-0 #next-arrow-btn,body.cp-5 #next-arrow-btn,body:not(.cp-active) #next-arrow-btn{opacity:0;pointer-events:none}
 @media (max-width:760px){
+  .intro-brand{font-size:clamp(28px,7.5vw,42px);letter-spacing:.22em;margin-right:-.22em;white-space:nowrap}
+  .about-copy .dest-title{font-size:clamp(22px,6vw,30px);white-space:nowrap}
   .card-continue-wrap{justify-content:center}
   #mob-menu-btn{display:grid}
   #dest-layer{padding:calc(88px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom))}
@@ -831,6 +833,18 @@ const bindPointer=el=>{
   el.addEventListener('pointerup',letGo);el.addEventListener('pointercancel',letGo);
 };
 bindPointer(cv);bindPointer($('#fallback2d'));
+let touchY=null,touchMoved=false;
+document.addEventListener('touchstart',e=>{
+  if(modalOpen||e.touches.length!==1)return;
+  const glass=e.target.closest&&e.target.closest('.dest-glass');
+  if(glass&&glass.scrollHeight>glass.clientHeight+2){touchY=null;return}
+  touchY=e.touches[0].clientY;touchMoved=false;
+},{passive:true});
+document.addEventListener('touchmove',e=>{
+  if(touchY===null||touchMoved||e.touches.length!==1)return;
+  const dy=touchY-e.touches[0].clientY;
+  if(Math.abs(dy)>32){touchMoved=true;stepCp(dy>0?1:-1)}
+},{passive:true});
 
 addEventListener('keydown',e=>{
   if(modalOpen){if(e.key==='Escape')closeModal();return}
