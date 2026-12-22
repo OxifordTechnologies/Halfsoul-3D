@@ -200,10 +200,20 @@ body.cp-0 #brand{opacity:0;pointer-events:none;transition:opacity .35s}
 .modal-close{margin-top:18px;padding:10px 22px;border-radius:999px;background:var(--beige);color:var(--charcoal);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 
 /* Destination 5: Reviews */
-.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
-.rev-card{background:rgba(245,240,233,.06);border:1px solid rgba(227,203,183,.18);border-radius:16px;padding:20px}
-.rev-quote{font-size:13.5px;line-height:1.65;color:rgba(245,240,233,.9);font-style:italic;margin-bottom:12px}
-.rev-author{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--beige)}
+.rev-header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.rev-share-btn{padding:11px 22px;border-radius:999px;background:var(--coffee);color:var(--cream);border:1px solid rgba(227,203,183,.35);font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .25s,transform .25s}
+.rev-share-btn:hover{background:var(--beige);color:var(--charcoal);transform:translateY(-2px)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px;align-items:stretch}
+.rev-card{background:rgba(227,203,183,.12);border:1px solid rgba(227,203,183,.25);border-radius:20px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.rev-card.featured{background:linear-gradient(155deg,rgba(191,155,122,.34),rgba(115,78,57,.48));border-color:rgba(227,203,183,.55);transform:translateY(-4px)}
+.rev-top{display:flex;align-items:center;gap:10px;position:relative}
+.rev-avatar{width:38px;height:38px;border-radius:50%;background:var(--beige);color:var(--charcoal);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.rev-name{font-size:13.5px;font-weight:600;color:var(--cream);line-height:1.2}
+.rev-loc{font-size:11px;color:var(--beige);opacity:.85}
+.rev-qmark{margin-left:auto;font-family:Marcellus,serif;font-size:32px;line-height:1;color:var(--beige);opacity:.5}
+.rev-quote{font-size:13px;line-height:1.6;color:rgba(245,240,233,.92)}
+.rev-room{width:100%;aspect-ratio:16/9;border-radius:12px;object-fit:cover;display:block;border:1px solid rgba(227,203,183,.2)}
+@media (max-width:860px){.reviews-grid{grid-template-columns:1fr}.rev-card.featured{transform:none}}
 
 /* Destination 6: Contact */
 .contact-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:24px;margin-top:20px}
@@ -446,21 +456,29 @@ body.low-perf .svc-item:hover{
   <!-- Destination 5: Reviews -->
   <section class="dest-panel" data-cp="4">
     <div class="dest-glass">
-      <div class="dest-eyebrow">Client Reviews</div>
-      <h2 class="dest-title">Experiences That<em>Speak for Us.</em></h2>
-      <p class="dest-lead">Every space we create is part of someone's story. Here's what our clients have to say.</p>
+      <div class="rev-header">
+        <div>
+          <div class="dest-eyebrow">Client Voices — HALF SOUL</div>
+          <h2 class="dest-title">Stories worth <em>sharing.</em></h2>
+          <p class="dest-lead">Real experiences from the people who trusted us with their spaces.</p>
+        </div>
+        <button type="button" class="rev-share-btn" data-next="5">Share Your Story ↗</button>
+      </div>
       <div class="reviews-grid">
         <div class="rev-card">
-          <p class="rev-quote">"HALF SOUL transformed our apartment into a calm, warm sanctuary. Every material and lighting choice feels deeply intentional."</p>
-          <div class="rev-author">Sample Review · Residential</div>
+          <div class="rev-top"><span class="rev-avatar">RM</span><div><div class="rev-name">Rahul Menon</div><div class="rev-loc">Thrissur Residence</div></div><span class="rev-qmark">”</span></div>
+          <p class="rev-quote">“HALF SOUL brought a perfect balance of modern design and comfort to our home. The material selection, lighting, and colour combinations were excellent.”</p>
+          <img class="rev-room" id="rev-img-1" alt="Thrissur Residence">
+        </div>
+        <div class="rev-card featured">
+          <div class="rev-top"><span class="rev-avatar">AN</span><div><div class="rev-name">Anwarsha N S</div><div class="rev-loc">Kochi Residence</div></div><span class="rev-qmark">”</span></div>
+          <p class="rev-quote">“The entire experience was wonderful. The team understood our vision and transformed our home into a beautiful, elegant space. Every detail was thoughtfully designed.”</p>
+          <img class="rev-room" id="rev-img-2" alt="Kochi Residence">
         </div>
         <div class="rev-card">
-          <p class="rev-quote">"From 3D visualization to final styling, the team listened to how we actually live and delivered beyond what we imagined."</p>
-          <div class="rev-author">Sample Review · Villa Project</div>
-        </div>
-        <div class="rev-card">
-          <p class="rev-quote">"Our studio space now reflects our brand's soul—clients notice the atmosphere the moment they walk in."</p>
-          <div class="rev-author">Sample Review · Commercial</div>
+          <div class="rev-top"><span class="rev-avatar">FS</span><div><div class="rev-name">Fathima Shaji</div><div class="rev-loc">Kakkanad Residence</div></div><span class="rev-qmark">”</span></div>
+          <p class="rev-quote">“A truly satisfying experience! The team listened carefully to our requirements and created a beautiful home that reflects our personality.”</p>
+          <img class="rev-room" id="rev-img-3" alt="Kakkanad Residence">
         </div>
       </div>
       <div class="card-continue-wrap"><button type="button" class="card-continue-btn" data-next="5">Continue →</button></div>
@@ -857,6 +875,8 @@ const c1Btn=$('#c1');if(c1Btn)c1Btn.addEventListener('click',()=>stepCp(1));
 /* ---------------- Projects & Contact ---------------- */
 const aboutImg=$('#about-img');if(aboutImg&&FRAMES[8])aboutImg.src=src(FRAMES[8],'md');
 const svcImg=$('#svc-img');if(svcImg&&FRAMES[13])svcImg.src=src(FRAMES[13],'md');
+[[1,8],[2,6],[3,13]].forEach(([n,idx])=>{const el=$('#rev-img-'+n);if(el&&FRAMES[idx])el.src=src(FRAMES[idx],'md')});
+document.querySelectorAll('.rev-share-btn[data-next]').forEach(btn=>btn.addEventListener('click',()=>goToCp(+btn.dataset.next,true)));
 const PROJECTS=[8,13,15].map(i=>({f:FRAMES[i],cat:i===8?'Dining & Living':i===13?'Lighting Design':'Textures & Finishes',desc:FRAMES[i].sub+' — Crafted with warm natural materials, balanced proportions, and timeless HALF SOUL detailing.'}));
 const projGrid=$('#proj-grid');
 PROJECTS.forEach(pr=>{

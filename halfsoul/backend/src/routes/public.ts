@@ -4,6 +4,13 @@ import { pool } from '../config/db';
 
 const router = Router();
 
+router.use((req, res, next) => {
+  if (req.method === 'GET') {
+    res.setHeader('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+  }
+  next();
+});
+
 router.get('/projects', async (req, res) => {
   try {
     const [rows] = await pool.query(
